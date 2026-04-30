@@ -1,1 +1,32 @@
+# Build output
+dist/
+
+# Dependencies
 node_modules/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Test output
+coverage/
+
+# Swift build artifacts (for phase 2)
+swift/.build/
+swift/.swiftpm/
+swift/Package.resolved

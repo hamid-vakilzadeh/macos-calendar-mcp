@@ -1,0 +1,54 @@
+{
+  "name": "macos-calendar-mcp",
+  "version": "0.0.0",
+  "description": "MCP server for MACOS Calendar via EventKit. Full recurrence, alarms, attendees, prebuilt binary.",
+  "type": "module",
+  "bin": {
+    "macos-calendar-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">20"
+  },
+  "os": [
+    "darwin"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "inspect": "npx @modelcontextprotocol/inspector tsx src/index.ts",
+    "test": "vitest"
+  },
+  "keywords": [
+    "mcp",
+    "claude",
+    "calendar",
+    "macos",
+    "EventKit"
+  ],
+  "author": "Hamid Vakilzadeh <hamid.vakilzadeh@icloud.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hamid-vakilzadeh/macos-calendar-mcp.git"
+  },
+  "homepage": "https://github.com/hamid-vakilzadeh/macos-calendar-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/hamid-vakilzadeh/macos-calendar-mcp/issues"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.5"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "execa": "^9.6.1",
+    "zod": "^4.4.1"
+  }
+}
