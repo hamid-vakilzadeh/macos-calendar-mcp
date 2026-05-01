@@ -1,0 +1,17 @@
+# Build output
+dist/
+
+# Dependencies
+node_modules/
+
+# Lockfiles - prettier shouldn't reformat these
+pnpm-lock.yaml
+package-lock.json
+
+# Swift - has its own formatting tooling
+swift/.build/
+swift/.swiftpm/
+
+# Generated/external
+coverage/
+*.min.js
