@@ -84,6 +84,79 @@ describe("RecurrenceRule", () => {
   });
 });
 
+describe("RecurrenceRule frequency × field validity", () => {
+  it("rejects daysOfMonth on a weekly recurrence", () => {
+    expect(() =>
+      RecurrenceRuleSchema.parse({
+        frequency: "weekly",
+        daysOfMonth: [15],
+      }),
+    ).toThrow();
+  });
+
+  it("rejects daysOfMonth on a yearly recurrence", () => {
+    expect(() =>
+      RecurrenceRuleSchema.parse({
+        frequency: "yearly",
+        daysOfMonth: [15],
+      }),
+    ).toThrow();
+  });
+
+  it("rejects monthsOfYear on a monthly recurrence", () => {
+    expect(() =>
+      RecurrenceRuleSchema.parse({
+        frequency: "monthly",
+        monthsOfYear: [1],
+      }),
+    ).toThrow();
+  });
+
+  it("rejects daysOfWeek on a daily recurrence", () => {
+    expect(() =>
+      RecurrenceRuleSchema.parse({
+        frequency: "daily",
+        daysOfWeek: [{ day: "monday", ordinal: 0 }],
+      }),
+    ).toThrow();
+  });
+
+  it("rejects setPositions without any BY* field", () => {
+    expect(() =>
+      RecurrenceRuleSchema.parse({
+        frequency: "monthly",
+        setPositions: [-1],
+      }),
+    ).toThrow();
+  });
+
+  it("accepts setPositions with daysOfWeek", () => {
+    const r = RecurrenceRuleSchema.parse({
+      frequency: "monthly",
+      daysOfWeek: [{ day: "friday", ordinal: 0 }],
+      setPositions: [-1],
+    });
+    expect(r.setPositions).toEqual([-1]);
+  });
+
+  it("rejects non-zero ordinal on weekly daysOfWeek", () => {
+    expect(() =>
+      RecurrenceRuleSchema.parse({
+        frequency: "weekly",
+        daysOfWeek: [{ day: "monday", ordinal: 2 }],
+      }),
+    ).toThrow();
+  });
+
+  it("accepts non-zero ordinal on monthly daysOfWeek", () => {
+    const r = RecurrenceRuleSchema.parse({
+      frequency: "monthly",
+      daysOfWeek: [{ day: "friday", ordinal: -1 }],
+    });
+    expect(r.daysOfWeek?.[0]?.ordinal).toBe(-1);
+  });
+});
+
 describe("CreateEventRequest", () => {
   const base = {
     title: "Lunch",
